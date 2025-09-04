@@ -1,0 +1,425 @@
+/* ========== Layout / Hero ========== */
+.homePage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 1) Umesto fiksne visine koristi MIN-height da se hero proširi po potrebi */
+.heroSection {
+  width: 100%;
+  min-height: clamp(120px, 22vh, 240px);  /* ← promenjeno (ranije height) */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 12px 20px 6px; /* smanjen bottom padding */
+  position: relative;
+}
+
+/* 2) Glatka tranzicija kada uvećavamo margin-bottom iz JS-a */
+.header {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 8px;               /* podrazumevano dok je meni zatvoren */
+  z-index: 2;
+  transition: margin-bottom 180ms ease;  /* ← dodato */
+}
+
+.headerRow {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  margin-inline: auto;
+}
+
+/* ========== UI: Menu / Search ========== */
+.hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  line-height: 1;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .2s ease;
+}
+.hamburger:hover { transform: scale(1.03); background: #fff; }
+
+.searchWrap {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #333;
+  box-sizing: border-box;
+  display: block;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  color: #111;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 8px 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+.dropdownMenu div {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 15px;
+  text-align: left;
+}
+.dropdownMenu div:hover { background-color: #f5f5f5; }
+
+/* Animacije */
+@keyframes slideDown { from {opacity:0; transform: translateY(-6px);} to {opacity:1; transform: translateY(0);} }
+.fadeIn { animation: slideDown .2s ease forwards; }
+@keyframes fadeOut { from {opacity:1; transform: translateY(0);} to {opacity:0; transform: translateY(-6px);} }
+.fadeOut { animation: fadeOut .2s ease forwards; }
+
+/* ========== Sekcije / Karuseli ========== */
+.racingScope {
+  width: 100%;
+  padding: 0 24px;
+  margin: 16px auto 40px;
+}
+
+/* track-ovi za oba karusela */
+.carousel, .carouselSmestaj {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: flex-start;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar, .carouselSmestaj::-webkit-scrollbar { display: none; }
+
+.carouselTrack, .carouselTrackSmestaj {
+  display: flex;
+  gap: 14px;
+  padding: 0 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========== Tile kartice (Avanture / Smeštaj) ========== */
+.homeTileCard {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.10);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s ease, box-shadow .15s ease;
+  flex: 0 0 clamp(170px, 26vw, 220px);
+}
+.homeTileCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0,0,0,.15);
+}
+
+.homeTileThumb {
+  height: clamp(96px, 16vw, 120px);
+  background: linear-gradient(135deg, var(--tile-color, #4f46e5) 0%, #111827 120%);
+  background-size: cover;
+  background-position: center;
+}
+
+.homeTileBody {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.homeTileTitle {
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 0;
+  color: #111827;
+}
+
+.homeTileMeta {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ========== Vesti (kompakt) ========== */
+.homeNewsSection { padding: 0 20px 40px; }
+
+.homeNewsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 12px;
+}
+
+.homeNewsGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.homeNewsCard {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.10);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.homeNewsCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+}
+
+.homeNewsThumb {
+  height: clamp(110px, 16vw, 140px);
+  background-size: cover;
+  background-position: center;
+}
+
+.homeNewsBody { padding: 10px 12px 12px; }
+
+.homeNewsMeta {
+  display: inline-block;
+  font-size: 11.5px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.homeNewsTitle {
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  color: #111827;
+}
+
+.homeNewsExcerpt {
+  font-size: 13px;
+  margin: 0;
+  color: #374151;
+}
+
+/* “Prikaži više” kartica u vestima */
+.homeNewsMoreBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.homeNewsMoreCard .homeNewsTitle { font-weight: 700; }
+
+.viewAllBtnSmall {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.viewAllBtnSmall:hover { background: #4338ca; }
+
+/* Dugme “Pogledaj sve” (ako ga koristiš) */
+.viewAllBtn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.viewAllBtn:hover { background: #4338ca; }
+
+/* ========== Footer ========== */
+.footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #111;
+  color: white;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  text-align: center;
+}
+.footerLeft, .footerRight { font-size: 0.9rem; max-width: 100%; }
+.footerCenter { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+.footerIcon img { width: 28px; height: 28px; object-fit: contain; transition: transform .3s ease; }
+.footerIcon img:hover { transform: scale(1.1); }
+
+/* ========== Loader ========== */
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  animation: loaderFadeOut .3s ease-in-out 2.7s forwards;
+}
+.loaderImg {
+  width: clamp(220px, 42vw, 600px);
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@keyframes loaderFadeOut { to { opacity: 0; } }
+
+/* ========== Tipografija ========== */
+.racingScope p {
+  font-family: "Racing Sans One", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.2px;
+}
+
+/* Naslovi sekcija centrirani */
+.sectionTitle {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 10px;
+  font-weight: 800;
+  font-size: clamp(18px, 2.4vw, 24px);
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+
+/* Utility – poravnanje headera vesti na sredinu */
+.centered { justify-content: center !important; }
+
+/* ========== Responsivnost ========== */
+@media (max-width: 768px) {
+  .header { max-width: 92vw; }
+  .searchWrap { max-width: 92vw; }
+  .heroSection { height: clamp(110px, 26vh, 180px); padding-bottom: 4px; }
+  .homeTileCard { flex-basis: 180px; }
+  .homeTileThumb { height: 100px; }
+  .homeTileTitle { font-size: 14px; }
+  .homeTileMeta { font-size: 10.5px; }
+}
+
+@media (max-width: 900px) {
+  .homeNewsGrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .homeNewsThumb { height: clamp(100px, 20vw, 130px); }
+}
+
+@media (max-width: 480px) {
+  .homeNewsGrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .homeNewsTitle { font-size: 14px; }
+  .homeNewsExcerpt { font-size: 12.5px; }
+}
+
+/* === Vesti: iste mere kao tile kartice === */
+
+/* Grid širine i razmaci kao kod tile-a */
+.homeNewsGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px; /* isto kao .carouselTrack */
+  /* kolone široke kao tile: 170–220px */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+  justify-content: center; /* centriraj redove */
+}
+
+/* Kartica vesti – senka/radius kao tile */
+.homeNewsCard {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.10);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.homeNewsCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0,0,0,.15);
+}
+
+/* Sličica – ista visina kao .homeTileThumb */
+.homeNewsThumb {
+  height: clamp(96px, 16vw, 120px);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Telo – isto kao .homeTileBody */
+.homeNewsBody { padding: 10px 12px 12px; gap: 4px; }
+
+/* Tipografija – usklađena sa tile karticom */
+.homeNewsMeta   { font-size: 11px;  color: #6b7280; margin-bottom: 4px; }
+.homeNewsTitle  { font-size: 15px;  line-height: 1.25; margin: 0; color: #111827; }
+
+/* Da visina stvarno ostane kao tile, sklonimo excerpt na početnoj */
+.homeNewsExcerpt { display: none; }
+
+/* Responsive (po želji zadrži isto ponašanje kao za tile) */
+@media (max-width: 768px) {
+  .homeNewsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+  }
+}
+
+/* === SEARCH – rezultati u dropdownu === */
+.searchResultRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px; /* pregazi default iz .dropdownMenu div */
+}
+.searchIcon {
+  font-size: 16px;
+  line-height: 1;
+  opacity: .85;
+}
+.searchTexts { display: flex; flex-direction: column; }
+.searchTitle { font-size: 15px; color: #111827; }
+.searchMeta  { font-size: 12px; color: #6b7280; }
+.activeRow   { background-color: #f5f5f5; }
